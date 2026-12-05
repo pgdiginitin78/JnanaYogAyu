@@ -119,6 +119,7 @@ export default function V2UserDashboardPage() {
   const {
     state,
     currentUser,
+    isPaidMember,
     getTierInfo,
     getDiscountPercent,
     loginDemoUser,
@@ -196,7 +197,7 @@ export default function V2UserDashboardPage() {
     );
 
   const dynamicSavingsData = USER_SAVINGS_BY_CATEGORY.map((row) => {
-    const rate = discountPercent > 0 ? discountPercent : 5;
+    const rate = isPaidMember ? discountPercent : 0;
     return {
       category: row.category.replace("Healthcare OPD", "OPD Care").replace("Herbal E-Shop", "E-Shop"),
       RegularCost: row.RegularCost,
@@ -403,7 +404,12 @@ export default function V2UserDashboardPage() {
         panelFrost={12}
         initialTheme="light"
         userName={currentUser.name}
-        tierName={activeTier?.name || "JYA Open"}
+        tierName={
+          isPaidMember
+            ? activeTier?.name || "Active Member"
+            : "Free Account (No Plan Active)"
+        }
+        isPaidMember={isPaidMember}
         discountPercent={discountPercent}
         totalSavedAmount={totalSavedAmount}
         totalSpentAmount={totalSpentAmount}

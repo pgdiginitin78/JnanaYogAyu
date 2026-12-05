@@ -181,7 +181,7 @@ const HOME_TIMELINE_STEPS = [
   },
   {
     tag: "10 Students / Batch · 20% Off",
-    title: "Academy & Ecosphere Grant",
+    title: "Academy & Ecosphere ",
     description:
       "Apply for 120+ day Summer (स्वग्रीष्मजाविहार), Rainy (स्ववर्ष्यजाविहार), or Winter (स्वहैमन्तजाविहार) residential cohorts across 5 departments & 21 expertise courses with 20% fee scholarship (₹1,12,000).",
     image: V2_IMAGES.gurukulLessonImg,

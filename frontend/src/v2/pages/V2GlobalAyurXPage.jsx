@@ -754,7 +754,7 @@ export default function V2GlobalAyurXPage() {
                 <SectionHeader
                   eyebrow="Clinical Care"
                   title="Healthcare Bookings: OPD, IPD, Panchakarma & Camps"
-                  subtitle="Non-registered guests and members can reserve appointments directly; members automatically receive their tier privilege."
+                  subtitle="Guests and free registered accounts pay standard fee rates; paid Membership holders automatically receive 5%–20% tier discounts."
                 />
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                   {WELLNESS_SERVICES.map((srv) => {
@@ -875,7 +875,7 @@ export default function V2GlobalAyurXPage() {
                 <SectionHeader
                   eyebrow="E-Shop Provisions"
                   title="Herbal & Ayurvedic Formulations"
-                  subtitle="Add pure formulations directly to your cart as a Guest or Member; tier savings apply automatically at checkout."
+                  subtitle="Add pure formulations directly to your cart; automatic 5%–20% member discounts apply at checkout once you purchase a membership pass."
                 />
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {eshopProducts.map((product) => {

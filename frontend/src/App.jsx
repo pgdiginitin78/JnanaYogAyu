@@ -15,6 +15,8 @@ import HomePage from "./pages/HomePage";
 import MembershipPage from "./pages/MembershipPage";
 import ShatayushWorldPage from "./pages/ShatayushWorldPage";
 import V2App from "./v2/V2App";
+import V3App from "./v3/V3App";
+import V4App from "./v4/V4App";
 
 // Dummy pages to demonstrate routing
 const About = () => (
@@ -45,7 +47,26 @@ const Contact = () => (
 
 function AppContent({ lenisRef }) {
   const location = useLocation();
-  const isV2 = location.pathname.toLowerCase().startsWith("/v2");
+  const normalizedPath = location.pathname.toLowerCase();
+  const isV2 = normalizedPath.startsWith("/v2");
+  const isV3 = normalizedPath.startsWith("/v3");
+  const isV4 = normalizedPath.startsWith("/v4");
+
+  if (isV4) {
+    return (
+      <Routes>
+        <Route path="/v4/*" element={<V4App />} />
+      </Routes>
+    );
+  }
+
+  if (isV3) {
+    return (
+      <Routes>
+        <Route path="/v3/*" element={<V3App />} />
+      </Routes>
+    );
+  }
 
   if (isV2) {
     return (

@@ -33,6 +33,7 @@ function V2Navbar() {
   const {
     state,
     currentUser,
+    isPaidMember,
     getTierInfo,
     getDiscountPercent,
     setPendingAuthIntent,
@@ -408,14 +409,23 @@ function V2Navbar() {
                               {currentUser.name}
                             </p>
                             <p className="font-sans text-[11px] text-[#E7D7B5]">
-                              {activeTier?.name}
-                              {discountPercent > 0
-                                ? ` · ${discountPercent}% off active`
-                                : ""}
+                              {isPaidMember
+                                ? `${activeTier?.name} · ${discountPercent}% off active`
+                                : "Free Account · No Plan Active (0%)"}
                             </p>
                           </div>
 
                           <div className="py-1.5 flex flex-col gap-0.5">
+                            {!isPaidMember && (
+                              <Link
+                                to="/v2/membership"
+                                onClick={closeAllMenus}
+                                className="mb-1 px-3 py-2 text-xs font-sans font-bold text-[#071E14] bg-[#C9A45C] hover:bg-[#E7D7B5] rounded-xl flex items-center justify-between gap-2 transition-colors"
+                              >
+                                <span>Buy Membership (Unlock Benefits)</span>
+                                <FiArrowRight className="h-3.5 w-3.5 shrink-0" />
+                              </Link>
+                            )}
                             <Link
                               to="/v2/profile"
                               onClick={closeAllMenus}

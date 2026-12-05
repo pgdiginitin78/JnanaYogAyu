@@ -54,6 +54,7 @@ export default function V2CartPage() {
   const {
     state,
     currentUser,
+    isPaidMember,
     getDiscountPercent,
     getTierInfo,
     updateCartQty,
@@ -128,8 +129,10 @@ export default function V2CartPage() {
           title="Your Wellness Provision Basket"
           subtitle={
             currentUser
-              ? `Active Tier: ${activeTier?.name} (${discountPercent}% privilege applied at checkout)`
-              : "Non-registered guests can complete purchase directly; sign in with an active pass to save up to 20%."
+              ? isPaidMember
+                ? `Active Membership: ${activeTier?.name} (${discountPercent}% privilege applied at checkout)`
+                : "Free Registered Account — No membership benefits active yet (0% discount). Purchase a membership pass to save 5%–20%."
+              : "Non-registered guests can complete purchase directly; activate a membership pass to save up to 20%."
           }
         />
 
@@ -235,11 +238,32 @@ export default function V2CartPage() {
                       </span>
                     </div>
                     <div className="flex justify-between text-[#8b6534]">
-                      <span>Member Discount ({discountPercent}%)</span>
+                      <span>
+                        {isPaidMember
+                          ? `Member Discount (${discountPercent}%)`
+                          : "Member Benefits (No Plan Purchased)"}
+                      </span>
                       <span className="font-bold">
-                        - ₹{discountAmount.toLocaleString("en-IN")}
+                        {isPaidMember
+                          ? `- ₹${discountAmount.toLocaleString("en-IN")}`
+                          : "₹0 (0%)"}
                       </span>
                     </div>
+                    {!isPaidMember && (
+                      <div className="rounded-xl border border-[#C9A45C]/45 bg-[#FAF5E8] px-3.5 py-2.5 text-xs text-[#0f3d26] flex flex-wrap items-center justify-between gap-2">
+                        <span>
+                          {currentUser
+                            ? "Registered accounts without a membership pay standard rates."
+                            : "Memberships unlock 5%–20% off every herbal order."}
+                        </span>
+                        <Link
+                          to="/v2/membership"
+                          className="font-bold text-[#8b6534] underline hover:text-[#0f3d26]"
+                        >
+                          Buy Membership
+                        </Link>
+                      </div>
+                    )}
                     <div className="flex justify-between font-serif text-xl font-bold text-[#0f3d26] pt-2 border-t border-[#EDE5D5]">
                       <span>Net Total</span>
                       <span>₹{finalTotal.toLocaleString("en-IN")}</span>

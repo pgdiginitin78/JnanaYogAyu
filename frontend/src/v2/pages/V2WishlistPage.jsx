@@ -14,6 +14,7 @@ export default function V2WishlistPage() {
   const {
     state,
     currentUser,
+    isPaidMember,
     toggleWishlist,
     addToCart,
     setPendingAuthIntent,
@@ -83,7 +84,11 @@ export default function V2WishlistPage() {
           align="left"
           eyebrow="Personal Collection"
           title="Your Saved Wishlist"
-          subtitle="Move herbal goods to cart or jump straight back into your saved clinics & seasonal academies."
+          subtitle={
+            isPaidMember
+              ? `Showing your ${discountPercent}% member savings across saved clinics, remedies, and academy cohorts.`
+              : "Standard rates shown — purchase a membership plan on /v2/membership to unlock 5%–20% savings."
+          }
         />
 
         {savedItems.length === 0 ? (
@@ -130,9 +135,16 @@ export default function V2WishlistPage() {
                         {item.title}
                       </h3>
                       {basePrice > 0 && (
-                        <p className="mt-2 font-serif text-lg font-bold text-[#0f3d26]">
-                          ₹{finalPrice.toLocaleString("en-IN")}
-                        </p>
+                        <div className="mt-2 flex items-baseline gap-2">
+                          <span className="font-serif text-lg font-bold text-[#0f3d26]">
+                            ₹{finalPrice.toLocaleString("en-IN")}
+                          </span>
+                          {isPaidMember && discountPercent > 0 && (
+                            <span className="text-xs text-[#8b6534] line-through">
+                              ₹{basePrice.toLocaleString("en-IN")}
+                            </span>
+                          )}
+                        </div>
                       )}
                     </div>
 

@@ -98,9 +98,11 @@ export default function V2MembershipPage() {
   const highlightedTier = searchParams.get("tier");
   const {
     currentUser,
+    isPaidMember,
     activateMembership,
     submitPractitionerApplication,
     setPendingAuthIntent,
+    notify,
   } = useV2Store();
 
   const [selectedTierModal, setSelectedTierModal] = useState(null);
@@ -142,9 +144,18 @@ export default function V2MembershipPage() {
     if (!currentUser) {
       setPendingAuthIntent({
         type: "navigate",
-        returnTo: `/v2/membership?tier=${tier.id}`,
+        returnTo: tier.id === "open" ? "/v2/membership" : `/v2/membership?tier=${tier.id}`,
       });
       navigate("/v2/login");
+      return;
+    }
+
+    if (tier.id === "open") {
+      notify(
+        isPaidMember
+          ? "Your account already includes full membership access."
+          : "Free Account is active with 0% benefits. Purchase Shatayush (₹500) or GlobalAyurX (₹5,000) to unlock member benefits."
+      );
       return;
     }
 
@@ -395,15 +406,21 @@ export default function V2MembershipPage() {
                   <div className="mt-7 space-y-2">
                     <CommonButton
                       onClick={() => handleChooseTier(tier)}
-                      disabled={isCurrent}
+                      disabled={isCurrent || (tier.id === "open" && isPaidMember)}
                       label={
-                        isCurrent
-                          ? "Active Pass"
-                          : tier.id === "ecosphere"
-                            ? "Take Entrance Exam"
-                            : !currentUser
-                              ? "Sign In to Join"
-                              : "Enroll Now"
+                        tier.id === "open"
+                          ? !currentUser
+                            ? "Create Free Account"
+                            : isPaidMember
+                              ? "Included With Paid Membership"
+                              : "Free Account Active (No Benefits)"
+                          : isCurrent
+                            ? "Active Pass"
+                            : tier.id === "ecosphere"
+                              ? "Take Entrance Exam"
+                              : !currentUser
+                                ? "Sign In to Buy Plan"
+                                : "Buy Membership Plan"
                       }
                       className={`w-full !rounded-full !h-auto !min-h-[44px] !px-6 !py-2.5 !text-xs !font-bold ${
                         isDarkPass

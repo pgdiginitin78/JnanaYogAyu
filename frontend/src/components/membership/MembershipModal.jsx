@@ -143,13 +143,24 @@ const getFeeAmount = (tier = "") => {
   if (!str) return 500;
   const lower = str.toLowerCase();
   if (
+    lower.includes("50,000") ||
+    lower.includes("50000") ||
+    lower.includes("group")
+  )
+    return 50000;
+  if (
     lower.includes("5,000") ||
     lower.includes("5000") ||
     lower.includes("ayurx")
   )
     return 5000;
   if (lower.includes("500") || lower.includes("shatayus")) return 500;
-  if (lower.includes("free") || lower.includes("open")) return 1;
+  if (
+    lower.includes("free") ||
+    lower.includes("open") ||
+    lower.includes("commune")
+  )
+    return 1;
   return 500;
 };
 
@@ -158,7 +169,9 @@ export default function MembershipModal({
   onClose,
   initialMembership = null,
   initialSeason = null,
+  options = null,
 }) {
+  const activeMembershipOptions = options || membershipSelectOptions;
   const [modalStep, setModalStep] = useState(1);
   const [submissionSuccess, setSubmissionSuccess] = useState(false);
   const [applicationId, setApplicationId] = useState("");
@@ -190,7 +203,7 @@ export default function MembershipModal({
       const normalizedInit = String(initialMembership)
         .toLowerCase()
         .replace(/\s+/g, "");
-      const match = membershipSelectOptions.find(
+      const match = activeMembershipOptions.find(
         (o) =>
           o.id === initialMembership ||
           o.value.toLowerCase().replace(/\s+/g, "").includes(normalizedInit),
@@ -199,14 +212,18 @@ export default function MembershipModal({
         setValue("membershipOption", match.value, { shouldValidate: true });
       }
     }
-  }, [initialMembership, setValue]);
+  }, [initialMembership, activeMembershipOptions, setValue]);
 
   useEffect(() => {
     if (initialSeason) {
       const seasonMap = {
         summer: seasonOptions[0],
+        "summer-2027": seasonOptions[0],
         rainy: seasonOptions[1],
+        "rainy-2027": seasonOptions[1],
         winter: seasonOptions[3],
+        "winter-2026-27": seasonOptions[3],
+        "winter-2027-28": seasonOptions[3],
       };
       const matchedSeason = seasonMap[initialSeason];
       if (matchedSeason) {
@@ -838,7 +855,7 @@ export default function MembershipModal({
                           Select Membership Tier:
                         </p>
                         <div className="grid grid-cols-1 gap-2.5">
-                          {membershipSelectOptions.map((opt) => {
+                          {activeMembershipOptions.map((opt) => {
                             const isSelected = selectedTier === opt.value;
                             return (
                               <div
@@ -906,7 +923,7 @@ export default function MembershipModal({
                           name="membershipOption"
                           control={control}
                           placeholder="Or choose tier from dropdown"
-                          dataArray={membershipSelectOptions}
+                          dataArray={activeMembershipOptions}
                           isSearchable={false}
                           error={errors.membershipOption}
                         />

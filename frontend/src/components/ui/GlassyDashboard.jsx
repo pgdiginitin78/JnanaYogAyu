@@ -226,7 +226,8 @@ export function GlassyDashboard({
   panelFrost = 12,
   initialTheme = "light",
   userName = "Member",
-  tierName = "JYA Open",
+  tierName = "Free Account",
+  isPaidMember = false,
   discountPercent = 0,
   totalSavedAmount = 0,
   totalSpentAmount = 0,
@@ -427,7 +428,9 @@ export function GlassyDashboard({
                     {workspaceName} · {userName}
                   </p>
                   <p className={`text-[11px] font-medium truncate ${mutedText}`}>
-                    {workspaceTagline} · {tierName} ({discountPercent}% Active)
+                    {isPaidMember
+                      ? `${workspaceTagline} · ${tierName} (${discountPercent}% Active)`
+                      : `${workspaceTagline} · Free Account (No Membership Benefits)`}
                   </p>
                 </div>
               </div>
@@ -577,7 +580,9 @@ export function GlassyDashboard({
                 {userName}
               </p>
               <p className={`text-[11px] font-medium ${mutedText}`}>
-                {tierName} · {discountPercent}% Member Discount
+                {isPaidMember
+                  ? `${tierName} · ${discountPercent}% Member Discount`
+                  : "Free Account · Buy a plan for benefits"}
               </p>
             </div>
 
@@ -763,7 +768,9 @@ export function GlassyDashboard({
                           Money Saved So Far
                         </h2>
                         <p className={`text-xs font-medium ${mutedText}`}>
-                          {tierName} · {discountPercent}% Member Discount
+                          {isPaidMember
+                            ? `${tierName} · ${discountPercent}% Member Discount`
+                            : "Free Registered Account · No Membership Benefits Active"}
                         </p>
                       </div>
                       <span
@@ -781,23 +788,53 @@ export function GlassyDashboard({
                       <p className="font-serif text-4xl sm:text-5xl font-bold tracking-tight">
                         {formatCompactInr(totalSavedAmount)}
                       </p>
-                      <p
+                      <div
                         className={`mt-2 flex flex-wrap items-center gap-1.5 text-xs font-bold ${
-                          isDark ? "text-[#9CF2DA]" : "text-[#09644F]"
+                          isPaidMember
+                            ? isDark
+                              ? "text-[#9CF2DA]"
+                              : "text-[#09644F]"
+                            : coralText
                         }`}
                       >
                         <span
                           className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 ${
-                            isDark ? "bg-[#09644F]/40" : "bg-[#E7F5EE]"
+                            isPaidMember
+                              ? isDark
+                                ? "bg-[#09644F]/40"
+                                : "bg-[#E7F5EE]"
+                              : isDark
+                                ? "bg-white/10"
+                                : "bg-[#FAF5E8] border border-[#C9A45C]/40"
                           }`}
                         >
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                          {discountPercent || 5}% off
+                          {isPaidMember ? (
+                            <>
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                              {discountPercent}% off
+                            </>
+                          ) : (
+                            "No Plan Active (0%)"
+                          )}
                         </span>
                         <span className={`font-medium ${mutedText}`}>
-                          saved on visits, herbal orders &amp; stays
+                          {isPaidMember
+                            ? "saved on visits, herbal orders & stays"
+                            : "Buy a membership plan to unlock 5%–20% benefits."}
                         </span>
-                      </p>
+                        {!isPaidMember && (
+                          <Link
+                            to="/v2/membership"
+                            className={`inline-flex items-center gap-1 font-extrabold underline ${
+                              isDark
+                                ? "text-[#C9A45C] hover:text-[#E7D7B5]"
+                                : "text-[#0f3d26] hover:text-[#1a5c3a]"
+                            }`}
+                          >
+                            Buy Membership
+                          </Link>
+                        )}
+                      </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1394,7 +1431,11 @@ export function GlassyDashboard({
                     <p className="mt-2 font-serif text-3xl font-bold">
                       {formatCompactInr(totalSavedAmount)}
                     </p>
-                    <p className="mt-1 text-[11px] text-[#E7D7B5]">{discountPercent}% member discount</p>
+                    <p className="mt-1 text-[11px] text-[#E7D7B5]">
+                      {isPaidMember
+                        ? `${discountPercent}% member discount active`
+                        : "0% — Buy a membership to save"}
+                    </p>
                   </article>
 
                   <article className={`rounded-2xl border p-4 shadow-sm ${panelSurface}`}>
@@ -1435,10 +1476,14 @@ export function GlassyDashboard({
                   <section className={`lg:col-span-7 rounded-2xl border p-5 shadow-sm ${panelSurface}`}>
                     <div className="mb-4">
                       <h2 className="text-sm font-extrabold">
-                        Money Saved with {tierName} (₹)
+                        {isPaidMember
+                          ? `Money Saved with ${tierName} (₹)`
+                          : "Membership Savings Preview (No Plan Active)"}
                       </h2>
                       <p className={`text-xs font-medium ${mutedText}`}>
-                        Regular fees compared against your member discount savings
+                        {isPaidMember
+                          ? "Regular fees compared against your member discount savings"
+                          : "Free accounts pay regular fees. Buy a membership (₹500+) to unlock 5%–20% savings."}
                       </p>
                     </div>
                     <div className="h-64 w-full">

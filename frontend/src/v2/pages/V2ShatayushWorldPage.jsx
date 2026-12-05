@@ -92,6 +92,7 @@ export default function V2ShatayushWorldPage() {
   const {
     state,
     currentUser,
+    isPaidMember,
     getTierInfo,
     getDiscountPercent,
     createEnquiry,
@@ -109,11 +110,6 @@ export default function V2ShatayushWorldPage() {
     ? getTierInfo(currentUser.membershipTier)
     : null;
   const discountPercent = getDiscountPercent();
-  const isPaidMember =
-    currentUser &&
-    ["shatayush", "globalayurx", "ecosphere"].includes(
-      currentUser.membershipTier
-    );
 
   const {
     control,
@@ -186,7 +182,7 @@ export default function V2ShatayushWorldPage() {
     if (!currentUser) {
       setPendingAuthIntent({
         type: "navigate",
-        returnTo: "/v2/membership",
+        returnTo: "/v2/shatayush-world",
       });
       navigate("/v2/login");
       return;
@@ -541,7 +537,9 @@ export default function V2ShatayushWorldPage() {
                 <p className="mt-1 text-xs text-[#0f3d26]/65">
                   {discountPercent > 0
                     ? `Your ${discountPercent}% ${activeTier?.name} privilege is active.`
-                    : "Members save 5% (Shatayush), 10% (GlobalAyurX), or 20% (Ecosphere)."}
+                    : currentUser
+                      ? "Free account active (0% benefits) — purchase a membership plan to unlock 5%–20% savings."
+                      : "Members save 5% (Shatayush), 10% (GlobalAyurX), or 20% (Ecosphere)."}
                 </p>
               </div>
             </div>

@@ -264,20 +264,20 @@ export default function V2AuthPage() {
 
           <div className="mt-8 pt-6 border-t border-[#C9A45C]/25 space-y-3">
             <div className="rounded-2xl border border-[#C9A45C]/30 bg-white/5 p-4">
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#C9A45C]">
-                Client Walkthrough Shortcut
-              </p>
-              <p className="mt-1 text-xs text-[#FAF5E8]/80">
-                Preview populated User Dashboard with Aarav Kulkarni (Shatayush World 5% Member)
-              </p>
-              <button
-                type="button"
-                onClick={handleOneClickDemo}
-                className="mt-3 w-full inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#C9A45C] px-6 py-2.5 text-xs font-bold text-[#071E14] hover:bg-[#E7D7B5] transition-colors"
-              >
-                <span>Instant Client Demo Sign In</span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#C9A45C]">
+                  Quick Member Preview
+                </p>
+                <p className="mt-1 text-xs text-[#FAF5E8]/80">
+                  Preview populated User Dashboard with Aarav Kulkarni (Shatayush World 5% Member)
+                </p>
+                <button
+                  type="button"
+                  onClick={handleOneClickDemo}
+                  className="mt-3 w-full inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#C9A45C] px-6 py-2.5 text-xs font-bold text-[#071E14] hover:bg-[#E7D7B5] transition-colors"
+                >
+                  <span>One-Click Demo Member Sign In</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
             </div>
           </div>
         </div>

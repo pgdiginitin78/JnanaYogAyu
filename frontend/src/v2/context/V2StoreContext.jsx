@@ -308,19 +308,25 @@ export function V2StoreProvider({ children }) {
   const currentUser =
     state.users.find((u) => u.id === state.currentUserId) || null;
   const currentRole = currentUser ? currentUser.role : "guest";
+  const isPaidMember = Boolean(
+    currentUser &&
+      ["shatayush", "globalayurx", "ecosphere"].includes(
+        currentUser.membershipTier
+      )
+  );
 
   const getTierInfo = useCallback((tierId) => {
     return MEMBERSHIP_TIERS.find((t) => t.id === tierId) || MEMBERSHIP_TIERS[0];
   }, []);
 
   const getDiscountPercent = useCallback(() => {
-    if (!currentUser) return 0;
+    if (!currentUser || !isPaidMember) return 0;
     if (currentUser.role === "super_admin") return 0;
     const tier = MEMBERSHIP_TIERS.find(
       (t) => t.id === currentUser.membershipTier
     );
     return tier ? tier.discountPercent : 0;
-  }, [currentUser]);
+  }, [currentUser, isPaidMember]);
 
   const switchRoleQuick = useCallback(
     (roleId) => {
@@ -455,7 +461,7 @@ export function V2StoreProvider({ children }) {
           pendingAuthIntent: null,
         };
       });
-      notify("Account created with free JYA Open access");
+      notify("Free account created. Buy a membership plan to unlock benefits & discounts.");
       return { ok: true, user: newUser, pendingIntent: pending };
     },
     [state.users, state.pendingAuthIntent, applyPendingAction, notify]
@@ -1182,6 +1188,7 @@ export function V2StoreProvider({ children }) {
     state,
     currentUser,
     currentRole,
+    isPaidMember,
     toastMessage,
     notify,
     getTierInfo,

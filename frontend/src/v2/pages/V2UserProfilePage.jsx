@@ -37,6 +37,7 @@ export default function V2UserProfilePage() {
   const {
     state,
     currentUser,
+    isPaidMember,
     getTierInfo,
     getDiscountPercent,
     loginDemoUser,
@@ -177,7 +178,9 @@ export default function V2UserProfilePage() {
       label: "Total Savings",
       value: totalSaved,
       prefix: "₹",
-      note: `${discountPercent}% Tier Privilege`,
+      note: isPaidMember
+        ? `${discountPercent}% Tier Privilege`
+        : "No Membership Active (0%)",
       icon: <Award className="h-4 w-4 text-[#C9A45C]" />,
     },
     {
@@ -208,7 +211,12 @@ export default function V2UserProfilePage() {
     { label: "Account ID", value: currentUser.id.toUpperCase() },
     { label: "Registered Email", value: currentUser.email },
     { label: "Mobile / WhatsApp", value: currentUser.phone || "Not set" },
-    { label: "Account Tier", value: `${activeTier?.name} (${discountPercent}% Off)` },
+    {
+      label: "Membership Status",
+      value: isPaidMember
+        ? `${activeTier?.name} (${discountPercent}% Off)`
+        : "Free Account · No Membership Purchased (0% Benefits)",
+    },
     { label: "Portal Role", value: currentUser.role.replace("_", " ").toUpperCase() },
   ];
 
@@ -263,12 +271,23 @@ export default function V2UserProfilePage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A45C]/45 bg-[#C9A45C]/20 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#E7D7B5]">
                     <ShieldCheck className="h-3.5 w-3.5 text-[#C9A45C]" />
-                    <span>{activeTier?.name}</span>
+                    <span>
+                      {isPaidMember
+                        ? activeTier?.name
+                        : "Free Account · No Plan Active"}
+                    </span>
                   </span>
-                  {discountPercent > 0 && (
+                  {isPaidMember && discountPercent > 0 ? (
                     <span className="rounded-full bg-[#C9A45C] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#071E14]">
                       {discountPercent}% Privilege Active
                     </span>
+                  ) : (
+                    <Link
+                      to="/v2/membership"
+                      className="rounded-full bg-[#C9A45C] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#071E14] hover:bg-[#E7D7B5] transition-colors"
+                    >
+                      Buy Membership Plan
+                    </Link>
                   )}
                 </div>
 
@@ -458,7 +477,9 @@ export default function V2UserProfilePage() {
               className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#0f3d26] px-6 py-2.5 text-xs font-bold text-[#FAF5E8] hover:bg-[#1a5c3a] transition-colors"
             >
               <CreditCard className="h-3.5 w-3.5 text-[#C9A45C]" />
-              <span>Upgrade Membership Tier</span>
+              <span>
+                {isPaidMember ? "Upgrade Membership Tier" : "Buy Membership Plan"}
+              </span>
             </Link>
           </div>
 

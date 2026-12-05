@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { motion } from "framer-motion";
@@ -42,6 +42,7 @@ export default function V2InsightPage() {
   const {
     state,
     currentUser,
+    isPaidMember,
     registerForEvent,
     setPendingAuthIntent,
     notify,
@@ -55,6 +56,7 @@ export default function V2InsightPage() {
   const [activePodcast, setActivePodcast] = useState(null);
   const [eventModal, setEventModal] = useState(null);
   const [unlockedWhitepaper, setUnlockedWhitepaper] = useState(null);
+  const [membershipGateModal, setMembershipGateModal] = useState(null);
 
   const eventForm = useForm({
     resolver: yupResolver(v2EventRegisterSchema),
@@ -105,6 +107,10 @@ export default function V2InsightPage() {
         returnTo: "/v2/insight?tab=whitepapers",
       });
       navigate("/v2/login");
+      return;
+    }
+    if (!wp.isPublic && !isPaidMember) {
+      setMembershipGateModal(wp);
       return;
     }
     setUnlockedWhitepaper(wp);
@@ -312,10 +318,12 @@ export default function V2InsightPage() {
             <SectionHeader
               eyebrow="Research & Policy"
               title="Whitepapers & Field Reports"
-              subtitle="Public reports download immediately for guests; deep ecological village reports unlock seamlessly upon sign in."
+              subtitle="Public reports download immediately; member-only research reports unlock exclusively for paid Membership holders (Shatayush ₹500 or higher)."
             />
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {state.whitepapers.map((wp) => (
+              {state.whitepapers.map((wp) => {
+                const canOpen = wp.isPublic || isPaidMember;
+                return (
                 <SpotlightBentoCard key={wp.id} className="overflow-hidden flex flex-col">
                   <div className="relative aspect-[16/10] w-full overflow-hidden">
                     <img
@@ -324,16 +332,16 @@ export default function V2InsightPage() {
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#071E14]/85 border border-[#C9A45C]/45 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#E7D7B5]">
-                      {wp.isPublic || currentUser ? (
+                      {canOpen ? (
                         <CheckCircle2 className="h-3 w-3 text-[#C9A45C]" />
                       ) : (
                         <Lock className="h-3 w-3 text-[#C9A45C]" />
                       )}
                       {wp.isPublic
                         ? "Public Report"
-                        : currentUser
-                          ? "Unlocked"
-                          : "Login Required"}
+                        : isPaidMember
+                          ? "Member Unlocked"
+                          : "Membership Required"}
                     </span>
                   </div>
                   <div className="p-6 flex flex-1 flex-col justify-between">
@@ -351,15 +359,18 @@ export default function V2InsightPage() {
                     <CommonButton
                       onClick={() => handleWhitepaperDownload(wp)}
                       label={
-                        wp.isPublic || currentUser
+                        canOpen
                           ? "Download PDF Summary"
-                          : "Sign In to Download"
+                          : currentUser
+                            ? "Buy Membership to Unlock"
+                            : "Sign In & Join Membership"
                       }
                       className="mt-5 w-full !rounded-full !h-auto !min-h-[44px] !bg-[#0f3d26] !text-[#FAF5E8] !px-6 !py-2.5 !text-xs !font-bold"
                     />
                   </div>
                 </SpotlightBentoCard>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}
@@ -597,6 +608,43 @@ export default function V2InsightPage() {
               <span className="rounded-full bg-[#0f3d26] px-3 py-1 text-[10px] font-bold text-[#FAF5E8]">
                 Playing
               </span>
+            </div>
+          </div>
+        )}
+      </V2ModalShell>
+
+      <V2ModalShell
+        open={Boolean(membershipGateModal)}
+        onClose={() => setMembershipGateModal(null)}
+        badge="Membership Required"
+        title="Active Membership Plan Needed"
+        subtitle="Free registered accounts do not include restricted research downloads. Buy Shatayush World (₹500) or higher to unlock full member benefits."
+        maxWidthClass="lg"
+      >
+        {membershipGateModal && (
+          <div className="space-y-5">
+            <div className="rounded-2xl border border-[#C9A45C]/35 bg-[#FBF8F1] p-4">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#8b6534]">
+                Restricted Research Report
+              </p>
+              <p className="mt-1 font-serif text-xl text-[#0f3d26]">
+                {membershipGateModal.title}
+              </p>
+            </div>
+            <div className="flex flex-wrap justify-end gap-3">
+              <CommonButton
+                onClick={() => setMembershipGateModal(null)}
+                label="Close"
+                className="!rounded-full !h-auto !min-h-[44px] !border !border-[#0f3d26]/20 !bg-transparent !text-[#0f3d26] !px-6 !py-2.5 !text-xs !font-bold"
+              />
+              <Link
+                to="/v2/membership"
+                onClick={() => setMembershipGateModal(null)}
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#0f3d26] px-6 py-2.5 text-xs font-bold text-[#FAF5E8] hover:bg-[#1a5c3a] transition-colors"
+              >
+                <span>View Membership Plans</span>
+                <ArrowRight className="h-4 w-4 text-[#C9A45C]" />
+              </Link>
             </div>
           </div>
         )}
