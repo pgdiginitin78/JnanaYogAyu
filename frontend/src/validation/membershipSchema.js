@@ -91,7 +91,7 @@ export const defaultFormValues = {
   organisation: "",
   background: "",
   interests: [],
-  membershipOption: "शतायुस्World Life Membership – ₹500",
+  membershipOption: "शतायुस् World Life Membership – ₹500",
   accessSelections: [],
   modeOfParticipation: "Both",
   ecosphereSeason: null,

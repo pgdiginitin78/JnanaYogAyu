@@ -44,8 +44,8 @@ const membershipSelectOptions = [
   },
   {
     id: "shatayus",
-    value: "शतायुस्World Life Membership – ₹500",
-    label: "शतायुस्World Life Membership – ₹500",
+    value: "शतायुस् World Life Membership – ₹500",
+    label: "शतायुस् World Life Membership – ₹500",
     sub: "One-time lifetime registration with 5% ecosystem discount",
     fee: "₹500",
   },
@@ -59,8 +59,8 @@ const membershipSelectOptions = [
   {
     id: "ecosphere",
     value:
-      "जैवमण्डलEcosphere Life Membership – Free initial registration, subject to entrance qualification",
-    label: "जैवमण्डलEcosphere Life Membership – Free initial registration",
+      "जैवमण्डल Ecosphere Life Membership – Free initial registration, subject to entrance qualification",
+    label: "जैवमण्डल Ecosphere Life Membership – Free initial registration",
     sub: "Gurukul entrance examination qualification & 20% academy discount",
     fee: "Free initial (Subject to admission)",
   },
@@ -610,7 +610,7 @@ export default function MembershipModal({
                   )}
                 </div>
                 <p className="font-serif text-sm text-white/90 font-medium mt-0.5 truncate">
-                  {selectedTier || "शतायुस्World Life Membership"}
+                  {selectedTier || "शतायुस् World Life Membership"}
                 </p>
               </div>
             </div>

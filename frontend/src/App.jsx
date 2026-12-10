@@ -109,13 +109,20 @@ function App() {
       window.history.scrollRestoration = "manual";
     }
 
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      autoRaf: true,
+      lerp: prefersReducedMotion ? 1 : 0.18,
       orientation: "vertical",
       gestureOrientation: "vertical",
-      smoothWheel: true,
-      touchMultiplier: 2,
+      smoothWheel: !prefersReducedMotion,
+      wheelMultiplier: 1.05,
+      syncTouch: false,
+      touchMultiplier: 1.4,
+      anchors: false,
     });
 
     let cancelled = false;
@@ -129,18 +136,8 @@ function App() {
       force: true,
     });
 
-    let animationFrameId;
-
-    function raf(time) {
-      lenis.raf(time);
-      animationFrameId = requestAnimationFrame(raf);
-    }
-
-    animationFrameId = requestAnimationFrame(raf);
-
     return () => {
       cancelled = true;
-      cancelAnimationFrame(animationFrameId);
       lenisRef.current = null;
       setLenisInstance(null);
       lenis.destroy();

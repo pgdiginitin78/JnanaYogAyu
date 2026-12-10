@@ -70,7 +70,7 @@ const memberships = [
   {
     id: "shatayus",
     no: "02",
-    title: "शतायुस्World Life Membership",
+    title: "शतायुस् World Life Membership",
     tagline: "For Every Person • Every Family",
     badge: "5% Discount*",
     ladderStage: "BELONG",
@@ -94,7 +94,7 @@ const memberships = [
       "Choice among available JYA programmes",
       "5% member discount on eligible programmes, services and products",
     ],
-    cta: "Take शतायुस्World Life Membership",
+    cta: "Take शतायुस् World Life Membership",
     secondaryCta: null,
     ctaNote:
       "Renewal, updates and eligibility remain subject to the applicable JYA policy.",
@@ -196,8 +196,8 @@ const v4ModalTierOptions = [
   },
   {
     id: "shatayus",
-    value: "शतायुस्World Life Membership – ₹500",
-    label: "शतायुस्World Life Membership – ₹500",
+    value: "शतायुस् World Life Membership – ₹500",
+    label: "शतायुस् World Life Membership – ₹500",
     sub: "One-Time Registration: ₹500 • Member Benefit: 5% Discount*",
     fee: "₹500",
   },
@@ -227,7 +227,7 @@ const v4ModalTierOptions = [
 
 const comparisonColumns = [
   { key: "open", label: "JYA Open" },
-  { key: "shatayus", label: "शतायुस्World Life" },
+  { key: "shatayus", label: "शतायुस् World Life" },
   { key: "ayurx", label: "GlobalAyurX Life" },
   { key: "ecosphereGroup", label: "जैवमण्डल Ecosphere Group" },
   { key: "jnanagurukul", label: "ज्ञानगुरुकुल JYA Commune", highlight: true },
@@ -416,7 +416,7 @@ const academyStats = [
 
 const academyHighlights = [
   "I am new to JYA → JYA Open Membership (Free / Open Access).",
-  "I want a lifelong personal and family journey → शतायुस्World Life Membership (₹500 • 5%*).",
+  "I want a lifelong personal and family journey → शतायुस् World Life Membership (₹500 • 5%*).",
   "I am a Vaidya / ecosystem leader / JYA Runner → GlobalAyurX Life Membership (₹5,000 • 10%*).",
   "We are a hospital, institution, organisation or community → जैवमण्डल Ecosphere Life Group Membership (₹50,000 • 10%*).",
   "I want an intensive long-term learning and living journey → ज्ञानगुरुकुल | JYA Commune (Free Registration + Exam • 20%*).",
@@ -437,7 +437,7 @@ const marqueeItems = [
   "Build",
   "Evolve",
   "JYA Open Membership",
-  "शतायुस्World Life Membership",
+  "शतायुस् World Life Membership",
   "GlobalAyurX Life Membership",
   "जैवमण्डल Ecosphere Life Group Membership",
   "ज्ञानगुरुकुल | JYA Commune Life Membership",
@@ -722,7 +722,7 @@ export default function Membership() {
               { text: "JYA Journey", className: "gradient-heading italic" },
             ]}
             titleClass="text-[#103F2E]"
-            description="Explore five verified membership routes across JYA Open, शतायुस्World Life, GlobalAyurX Life, जैवमण्डल Ecosphere Life Group and ज्ञानगुरुकुल | JYA Commune."
+            description="Explore five verified membership routes across JYA Open, शतायुस् World Life, GlobalAyurX Life, जैवमण्डल Ecosphere Life Group and ज्ञानगुरुकुल | JYA Commune."
             descriptionClass="text-[#103F2E]/80"
           />
 
@@ -1451,7 +1451,7 @@ export default function Membership() {
               },
             ]}
             titleClass="text-[#F9F6EE]"
-            description="Compare all five membership pathways — JYA Open, शतायुस्World Life, GlobalAyurX Life, जैवमण्डल Ecosphere Life Group, and ज्ञानगुरुकुल JYA Commune."
+            description="Compare all five membership pathways — JYA Open, शतायुस् World Life, GlobalAyurX Life, जैवमण्डल Ecosphere Life Group, and ज्ञानगुरुकुल JYA Commune."
             descriptionClass="text-[#F9F6EE]/80"
           />
 
@@ -1470,7 +1470,7 @@ export default function Membership() {
                     JYA Open
                   </th>
                   <th className="w-[15.6%] p-4 text-center font-serif text-xs font-bold text-[#C9A45C]">
-                    शतायुस्World Life
+                    शतायुस् World Life
                   </th>
                   <th className="w-[15.6%] p-4 text-center font-serif text-xs font-bold text-[#C9A45C]">
                     GlobalAyurX Life
