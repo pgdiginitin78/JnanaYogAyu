@@ -1,14 +1,29 @@
 import imgHeroClinic from "../../../assets/images/v4-healers/healers-hero-clinic-sanctuary.jpg";
 import imgHeroClinicMobile from "../../../assets/images/v4-healers/healers-hero-clinic-sanctuary-mobile.jpg";
-import imgHealosTablet from "../../../assets/images/v4-healers/healers-healos-tablet-dashboard.jpg";
+import imgHealosClinicalAutomation from "../../../assets/images/v4-healers/healers-arch-clinical-automation.jpg";
+import imgHealosPatientJourney from "../../../assets/images/v4-healers/healers-arch-patient-journey.jpg";
+import imgHealosConnectedEcosystem from "../../../assets/images/v4-healers/healers-arch-connected-ecosystem.jpg";
 import imgPatientConsult from "../../../assets/images/v4-healers/healers-patient-to-healer-consult.jpg";
 import imgPanchakarmaSuite from "../../../assets/images/v4-healers/healers-panchakarma-wellness-suite.jpg";
 import imgHospitalCampus from "../../../assets/images/v4-healers/healers-hospital-ipd-ecosystem.jpg";
+import imgHospitalCampusSanctuary from "../../../assets/images/v4-healers/healers-hospital-campus-sanctuary.jpg";
 import imgGlobalAyurxCollab from "../../../assets/images/v4-healers/healers-globalayurx-collaboration.jpg";
 import imgEventOnlineMeet from "../../../assets/images/v4-healers/healers-event-online-meet.jpg";
 import imgEventClinicalTraining from "../../../assets/images/v4-healers/healers-event-clinical-training.jpg";
 import imgEventSwagramaDarshan from "../../../assets/images/v4-healers/healers-event-swagrama-darshan.jpg";
 import imgEventResidentialGurukul from "../../../assets/images/v4-healers/healers-event-residential-gurukul.jpg";
+import imgLayerClinicalEhr from "../../../assets/images/v4-healers/healers-layer-01-clinical-ehr.jpg";
+import imgLayerServicesGrowth from "../../../assets/images/v4-healers/healers-layer-02-services-growth.jpg";
+import imgLayerEnterpriseHms from "../../../assets/images/v4-healers/healers-layer-03-enterprise-hms.jpg";
+import imgModPatientTracking from "../../../assets/images/v4-healers/healers-mod-01-patient-tracking.jpg";
+import imgModSelfAnalysisEhr from "../../../assets/images/v4-healers/healers-mod-02-self-analysis-ehr.jpg";
+import imgModExamDiagnosisRx from "../../../assets/images/v4-healers/healers-mod-03-exam-diagnosis-rx.jpg";
+import imgModBookingsOpdStays from "../../../assets/images/v4-healers/healers-mod-04-bookings-opd-stays.jpg";
+import imgModProgrammesTourism from "../../../assets/images/v4-healers/healers-mod-05-programmes-tourism.jpg";
+import imgModPanchakarmaPharmacy from "../../../assets/images/v4-healers/healers-mod-07-panchakarma-pharmacy.jpg";
+import imgModWellnessEcommerce from "../../../assets/images/v2/barter-marketplace.jpg";
+import imgModGurukulCampus from "../../../assets/images/v2/ecosphere-gurukul-campus.jpg";
+import imgModBrandAnalytics from "../../../assets/images/home/section-two/card1-clinic-tech.webp";
 
 export const STICKY_NAV_ITEMS = [
   { id: "overview", label: "Overview" },
@@ -25,8 +40,8 @@ export const STICKY_NAV_ITEMS = [
 export const HERO_DATA = {
   id: "overview",
   eyebrow: "AYURMITRA JYA HEALOS  ×  GLOBALAYURX",
-  headlinePrimary: "For Every Patient.",
-  headlineSecondary: "For Every Healer.",
+  headlinePrimary: "One Connected Ecosystem",
+  headlineSecondary: "For Healthcare & Wellness.",
   subheadline:
     "One Universal Digital Platform for Healthcare, Healing & Wellness",
   tagline:
@@ -91,6 +106,9 @@ export const SOFTWARE_REQUIREMENT_GROUPS = [
     code: "01",
     title: "Clinical & Patient Record Core",
     subtitle: "Consultation, diagnosis, medicines & longitudinal continuity",
+    image: imgLayerClinicalEhr,
+    imageAlt:
+      "AyurMitra web application storing digital patient EHR, case papers, prescriptions, and clinical trends on a clinic desk",
     items: [
       "Patient tracking",
       "Appointments",
@@ -109,6 +127,9 @@ export const SOFTWARE_REQUIREMENT_GROUPS = [
     code: "02",
     title: "Services, Stays & Ecosystem Growth",
     subtitle: "Patient engagement, stays, learning & digital outreach",
+    image: imgLayerServicesGrowth,
+    imageAlt:
+      "AyurMitra portal for therapy bookings, wellness stays, Gurukul programmes, and herbal e-commerce in a sunlit retreat courtyard",
     items: [
       "Bookings",
       "OPD",
@@ -127,6 +148,9 @@ export const SOFTWARE_REQUIREMENT_GROUPS = [
     code: "03",
     title: "Integrated Software & Enterprise HMS",
     subtitle: "Hospital operations, supply chain, LMS & commercial backbone",
+    image: imgLayerEnterpriseHms,
+    imageAlt:
+      "AyurMitra Enterprise HMS dashboard managing hospital operations, Panchakarma suites, pharmacy supply chain, and analytics",
     items: [
       "Hospital management",
       "Panchakarma",
@@ -153,6 +177,149 @@ export const PLATFORM_MODULES = [
   "Wellness, research & e-commerce",
   "Gurukul, LMS & membership",
   "Brand, website, app, digital marketing, CRM, sales, IVR, HR & analytics",
+];
+
+export const PLATFORM_MODULE_DETAILS = [
+  {
+    id: "patient-tracking-appointments",
+    code: "01",
+    name: "Patient tracking & appointments",
+    tag: "Patient Management",
+    heading: "Patient Management — Structured Tracking & Appointments",
+    summary:
+      "A structured journey from patient enquiry and registration into doctor selection, appointments and continuing records.",
+    detail:
+      "Documented clinical architecture covers UHID / basic information, referral management, doctor selection, online/offline consultation, and payment workflow.",
+    image: imgModPatientTracking,
+    imageAlt:
+      "Sunlit clinic reception desk running the AyurMitra patient tracking, UHID queue, and appointment schedule dashboard",
+  },
+  {
+    id: "self-analysis-case-paper-ehr",
+    code: "02",
+    name: "Self-analysis, case paper & EHR",
+    tag: "Game + Case Paper · EHR",
+    heading: "Game + Case Paper & Consolidated Reports / EHR",
+    summary:
+      "One foundational patient journey unifying hybrid information capture in a mobile-friendly, tick-based, voice-friendly and auto-expand model alongside consolidated longitudinal Vaidya / Doctor EHR.",
+    detail:
+      "Usable across Ayurveda, Yoga, Naturopathy, Homeopathy and Allopathy — covering Prakriti, Immunity, Wellness Graph, SelfDiagnostic Bank, Health FollowUp and linked digital reports for every visit.",
+    image: imgModSelfAnalysisEhr,
+    imageAlt:
+      "Patient on a sunlit veranda using the AyurMitra tablet app for self-analysis, Prakriti wellness graph, and digital case paper",
+  },
+  {
+    id: "examination-diagnosis-medicines",
+    code: "03",
+    name: "Examination, diagnosis, medicines & prescription",
+    tag: "Clinical Records",
+    heading: "Clinical Records — Less Typing, More Clinical Work",
+    summary:
+      "Built for clinical notes, examination findings, diagnosis, advice notes, medicines, e-prescriptions, Panchakarma notes, IPD progress notes, nursing notes and research observations.",
+    detail:
+      "Core philosophy emphasises minimum data entry, auto-fill, smart templates, quick notes, one-click actions, elimination of duplicate entry and maximum automation.",
+    image: imgModExamDiagnosisRx,
+    imageAlt:
+      "Ayurveda physician reviewing digital clinical examination, diagnosis, and herbal medicine prescriptions in AyurMitra",
+  },
+  {
+    id: "bookings-opd-therapies-stays",
+    code: "04",
+    name: "Bookings, OPD, therapies & wellness/illness stays",
+    tag: "OPD & Healing Stays",
+    heading: "Unified Bookings, OPD Queues, Therapies & Healing Stays",
+    summary:
+      "Coordinate online and walk-in bookings, OPD queues, dedicated Panchakarma and holistic therapy suites, and residential wellness or illness stay itineraries from one live schedule.",
+    detail:
+      "Eliminates room conflicts and manual coordination by linking therapist availability, room allocations, dietary schedules and stay billing inside one real-time calendar.",
+    image: imgModBookingsOpdStays,
+    imageAlt:
+      "Sunlit Ayurvedic therapy suite and cottage veranda with AyurMitra Bookings, OPD, and Therapy Stay schedule tablet",
+  },
+  {
+    id: "programmes-tourism-medical-tourism",
+    code: "05",
+    name: "Programmes, tourism & medical tourism",
+    tag: "Retreats & Medical Tourism",
+    heading: "Curated Wellness Programmes & Global Medical Tourism",
+    summary:
+      "Launch structured multi-day seasonal retreats, preventive health programmes, domestic wellness tourism and international medical tourism journeys with seamless guest onboarding.",
+    detail:
+      "Manages curated itineraries, pre-arrival self-analysis, multi-day clinical milestones, hospitality coordination and post-return remote follow-ups from one portal.",
+    image: imgModProgrammesTourism,
+    imageAlt:
+      "Heritage Ayurvedic sanctuary courtyard welcoming international and domestic guests with the AyurMitra programmes and tourism tablet",
+  },
+  {
+    id: "hospital-management-home-healthcare",
+    code: "06",
+    name: "Hospital management & home healthcare",
+    tag: "IPD & Home Care",
+    heading: "Complete Hospital IPD Operations & Home Healthcare",
+    summary:
+      "Unify hospital IPD admissions, room and bed management, doctor rounds, nursing care logs, institutional insurance billing and doorstep home healthcare visits.",
+    detail:
+      "Supports CGHS, ECHS, CSMA and TPA workflows alongside discharge summaries and continuous post-discharge home care tracking on the same patient UHID.",
+    image: imgHospitalCampus,
+    imageAlt:
+      "Holistic Ayurvedic hospital campus and IPD healing sanctuary integrated with digital hospital and home healthcare management",
+  },
+  {
+    id: "panchakarma-pharmacy-manufacturing",
+    code: "07",
+    name: "Panchakarma, pharmacy & manufacturing",
+    tag: "Dispensary & Supply Chain",
+    heading: "Panchakarma Suites, Dispensary Pharmacy & Manufacturing",
+    summary:
+      "Connect clinical Panchakarma therapy schedules and herbal oil protocols directly to dispensary pharmacy billing, batch inventory and Ayurvedic formulation manufacturing.",
+    detail:
+      "Tracks raw herbs, formulation batches, expiry alerts, prescription-to-dispensary fulfilment and therapy consumables with full clinical accountability.",
+    image: imgModPanchakarmaPharmacy,
+    imageAlt:
+      "Sunlit Ayurvedic pharmacy apothecary and formulation workbench running the AyurMitra Panchakarma and pharmacy inventory dashboard",
+  },
+  {
+    id: "wellness-research-ecommerce",
+    code: "08",
+    name: "Wellness, research & e-commerce",
+    tag: "Research & Storefront",
+    heading: "Preventive Wellness, Clinical Research & E-Commerce",
+    summary:
+      "Combine longitudinal patient wellness tracking and structured clinical research documentation with your practice's own herbal, wellness and lifestyle e-commerce storefront.",
+    detail:
+      "Turns clinical outcomes into organised research insights while enabling patients to reorder prescribed authentic herbal formulations seamlessly online.",
+    image: imgModWellnessEcommerce,
+    imageAlt:
+      "Artisanal Ayurvedic herbal bottles, raw botanicals, turmeric, and wellness preparations representing wellness research and e-commerce",
+  },
+  {
+    id: "gurukul-lms-membership",
+    code: "09",
+    name: "Gurukul, LMS & membership",
+    tag: "Gurukul & Learning",
+    heading: "Gurukul Learning Academy, LMS & Community Membership",
+    summary:
+      "Deliver structured Gurukul teachings, clinical training programmes, digital LMS courses and ongoing patient or healer memberships directly inside your own ecosystem.",
+    detail:
+      "Supports cohort enrolments, digital study modules, residential workshops, certification tracking and recurring community membership privileges.",
+    image: imgModGurukulCampus,
+    imageAlt:
+      "Traditional sunlit Ayurvedic Gurukul campus and courtyard pavilions for LMS courses, mentorship, and community membership",
+  },
+  {
+    id: "brand-website-crm-analytics",
+    code: "10",
+    name: "Brand, website, app, digital marketing, CRM, sales, IVR, HR & analytics",
+    tag: "Total Digital Ecosystem",
+    heading: "Brand, Website, App, CRM, IVR, HR & Executive Analytics",
+    summary:
+      "Scale your healthcare institution with a unified brand website, patient mobile app, digital marketing funnels, lead CRM, sales pipelines, IVR call flows, HR and executive analytics.",
+    detail:
+      "Gives clinic founders and hospital directors a single command view across patient acquisition, team operations, revenue performance and multi-centre growth.",
+    image: imgModBrandAnalytics,
+    imageAlt:
+      "Healthcare practice leader reviewing live digital growth, CRM, and clinic analytics on laptop and tablet in a sunlit workspace",
+  },
 ];
 
 export const HEALOS_CONNECT_PILLARS = [
@@ -308,9 +475,15 @@ export const HEALER_COCKPIT_FLOW = {
 };
 
 export const FEATURES_SHOWCASE_MEDIA = {
-  image: imgHealosTablet,
+  image: imgHealosClinicalAutomation,
   imageAlt:
-    "AyurMitra HealOS clinical tablet interface with wellness curve and constitution dials",
+    "AyurMitra HealOS tablet displaying Smart Templates, Auto-Fill Case Notes, One-Click Rx, and voice waveform beside an Ayurvedic brass mortar",
+  patientJourneyImage: imgHealosPatientJourney,
+  patientJourneyAlt:
+    "Holistic clinic practitioner guiding a patient through AyurMitra Patient Discovery, Self-Analysis, and Longitudinal EHR Timeline",
+  connectedEcosystemImage: imgHealosConnectedEcosystem,
+  connectedEcosystemAlt:
+    "AyurMitra HealOS unified dashboard connecting Therapies, Hospital IPD, E-Commerce, Gurukul LMS, and CRM & Growth",
 };
 
 export const AYURMITRA_PATIENT_APP = {
@@ -349,12 +522,12 @@ export const AYURMITRA_PATIENT_APP = {
 
 export const HOSPITAL_WORKFLOW_DATA = {
   eyebrow: "FROM OPD TO COMPLETE HOSPITAL WORKFLOW",
-  title: "Built to Scale From Independent OPD to Full IPD Hospital",
+  title: "From Independent Clinics to Full-Scale Hospitals",
   subtitle:
     "AYURMITRA JYA HEALOS grows smoothly from a solo clinic into complete hospital operations, Panchakarma suites, insurance desks, and residential healing stays.",
-  campusImage: imgHospitalCampus,
+  campusImage: imgHospitalCampusSanctuary,
   campusAlt:
-    "Holistic Indian eco-hospital and wellness campus overlooking reflection pond",
+    "Traditional terracotta-roofed Ayurvedic hospital and healing sanctuary nestled amidst lush greenery",
   therapyImage: imgPanchakarmaSuite,
   therapyAlt:
     "Serene Ayurvedic Panchakarma Droni table and brass Shirodhara suite",
