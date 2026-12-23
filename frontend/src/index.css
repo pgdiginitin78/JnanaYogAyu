@@ -235,3 +235,23 @@
     color: #cfa462;
   }
 }
+
+html.activities-scrollbar {
+  scrollbar-gutter: stable;
+  scrollbar-color: #896c3d #e9e3d4;
+  scrollbar-width: thin;
+}
+
+html.activities-scrollbar::-webkit-scrollbar {
+  width: 12px;
+}
+
+html.activities-scrollbar::-webkit-scrollbar-track {
+  background: #e9e3d4;
+}
+
+html.activities-scrollbar::-webkit-scrollbar-thumb {
+  border: 3px solid #e9e3d4;
+  border-radius: 9999px;
+  background: #896c3d;
+}

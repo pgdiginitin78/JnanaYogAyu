@@ -60,7 +60,7 @@ const InnerTextarea = React.forwardRef(function InnerTextarea(
     onChange,
     onBlur,
     disabled,
-    error, // now an object like { type, message } from fieldState.error, or undefined
+    error,
   },
   ref,
 ) {
@@ -94,7 +94,7 @@ const InnerTextarea = React.forwardRef(function InnerTextarea(
             color: disabled
               ? "lightgray"
               : hasError
-                ? "#d32f2f" // theme.palette.error.main equivalent
+                ? "#d32f2f"
                 : "#000",
           }}
         >
@@ -113,6 +113,7 @@ export default function InputArea({
   placeholder,
   defaultValue,
   control,
+  onChange,
   minRows,
   disabled,
   maxRows,
@@ -129,6 +130,10 @@ export default function InputArea({
         <InnerTextarea
           {...props}
           {...field}
+          onChange={(event) => {
+            field.onChange(event);
+            onChange?.(event);
+          }}
           name={name}
           label={label}
           placeholder={placeholder}

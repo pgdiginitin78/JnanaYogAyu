@@ -9,18 +9,15 @@ JnanaYogAyu/
 ├── frontend/          # React 19 + Vite + Tailwind CSS client web app
 │   ├── public/        # Static public assets (favicon, icons)
 │   ├── src/
-│   │   ├── assets/    # Organized domain images (brand, community, gurukul, home, marketplace, membership, muktikhela, shatayush)
-│   │   ├── components/
-│   │   │   ├── common/      # Reusable buttons, forms, icons, loader, modals, table, ErrorBoundary, SmoothScroll
-│   │   │   ├── layout/      # Navbar, Footer, ScrollToTop
-│   │   │   ├── membership/  # MembershipModal, MotionKit
-│   │   │   └── sections/    # Hero & Home page feature sections
-│   │   ├── context/   # Global React Context providers (LoaderContext)
-│   │   ├── hooks/     # Custom React hooks
-│   │   ├── pages/     # Route-level pages (HomePage, MembershipPage, ShatayushWorldPage)
-│   │   ├── services/  # External integrations & API clients (razorpay.js)
-│   │   ├── utils/     # Shared utilities & helpers
-│   │   └── validation/# Yup validation schemas (membershipSchema, shatayushSchema)
+│   │   ├── assets/    # Shared brand and domain images
+│   │   ├── App.jsx    # Browser router and scroll provider
+│   │   ├── components/ # Application pages and shared UI
+│   │   ├── context/  # Shared React context providers
+│   │   ├── data/     # Application data
+│   │   ├── hooks/    # Shared React hooks
+│   │   ├── lib/      # Shared utilities
+│   │   ├── services/ # Application services
+│   │   └── validation/ # Shared validation schemas
 │   ├── .env           # Public VITE_* environment variables only
 │   └── package.json
 ├── backend/           # Segregated server-side API & worker scaffold

@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import { useRef } from "react";
 
 function CancelButtonModal({ onClick }) {
   const touchedRef = useRef(false);

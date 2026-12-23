@@ -689,7 +689,7 @@ export default function MembershipModal({
                             </p>
                           )}
                         </div>
-        
+
                         <div>
                           <InputField
                             name="mobile"
@@ -713,7 +713,7 @@ export default function MembershipModal({
                             error={errors.whatsapp}
                           />
                         </div>
-             
+
                         <div>
                           <DatePickerField
                             name="dob"
@@ -732,7 +732,7 @@ export default function MembershipModal({
                             error={errors.gender}
                           />
                         </div>
-  
+
                            <div>
                           <InputField
                             name="country"
@@ -771,12 +771,12 @@ export default function MembershipModal({
                             error={errors.pincode}
                           />
                         </div>
-                    
+
                       </div>
                     </div>
                   )}
 
-                  {/* STEP 2: Professional Information */}
+
                   {modalStep === 2 && (
                     <div className="space-y-4">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -847,7 +847,7 @@ export default function MembershipModal({
                     </div>
                   )}
 
-                  {/* STEP 3: Membership Selection */}
+
                   {modalStep === 3 && (
                     <div className="space-y-4">
                       <div>
@@ -917,7 +917,7 @@ export default function MembershipModal({
                         </div>
                       </div>
 
-                      {/* Dropdown selector fallback from src/common/formFields/DropdownField */}
+
                       <div className="pt-2">
                         <DropdownField
                           name="membershipOption"
@@ -929,7 +929,7 @@ export default function MembershipModal({
                         />
                       </div>
 
-                      {/* Radio field from src/common/formFields/RadioField */}
+
                       <div className="pt-2 bg-white/80 p-3.5 rounded border border-[#E5DAC1]">
                         <p className="text-xs font-semibold text-[#0D3323] mb-1">
                           Mode of Participation:
@@ -944,7 +944,7 @@ export default function MembershipModal({
                     </div>
                   )}
 
-                  {/* STEP 4: Additional Details & Academy */}
+
                   {modalStep === 4 && (
                     <div className="space-y-4">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -986,10 +986,10 @@ export default function MembershipModal({
                     </div>
                   )}
 
-                  {/* STEP 5: Review & Submit (strictly matching media_1793943603158_93733d00.jpg) */}
+
                   {modalStep === 5 && (
                     <div className="space-y-4">
-                      {/* Summary Box matching screenshot */}
+
                       <div className="bg-white rounded p-4 sm:p-5 border border-[#E5DAC1] shadow-sm">
                         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-3 mb-3 border-b border-[#F0E6D2] gap-1">
                           <span className="text-xs text-[#1B5137]/70 font-medium">
@@ -1069,7 +1069,7 @@ export default function MembershipModal({
                         </div>
                       </div>
 
-                      {/* Declarations (All 4 cards with soft beige background matching screenshot) */}
+
                       <div>
                         <p className="text-[11px] font-semibold text-[#2563EB] tracking-wider uppercase mb-2">
                           DECLARATIONS (ALL REQUIRED):
@@ -1121,7 +1121,7 @@ export default function MembershipModal({
                   )}
                 </div>
 
-                {/* Bottom Action Buttons (using CommonButton from src/common/button) */}
+
                 <div className="pt-6 mt-6 border-t border-[#E5DAC1] flex items-center justify-between">
                   {modalStep > 1 ? (
                     <CommonButton

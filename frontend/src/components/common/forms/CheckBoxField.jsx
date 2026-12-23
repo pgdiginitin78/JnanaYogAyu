@@ -1,6 +1,4 @@
 import { Checkbox, FormControlLabel } from "@mui/material";
-import React from "react";
-
 import { Controller } from "react-hook-form";
 const CheckBoxField = ({
   name,
@@ -12,6 +10,7 @@ const CheckBoxField = ({
   className,
   disabled,
   sx,
+  onChange,
 }) => {
   return (
     <FormControlLabel
@@ -28,6 +27,10 @@ const CheckBoxField = ({
                 {...field}
                 disabled={disabled}
                 checked={!!value}
+                onChange={(event, checked) => {
+                  field.onChange(event);
+                  onChange?.(event, checked);
+                }}
                 sx={{
                   ...sx,
                   "& .MuiSvgIcon-root": checkBoxStyle,

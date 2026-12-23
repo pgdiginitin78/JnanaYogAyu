@@ -13,7 +13,7 @@ import { visuallyHidden } from "@mui/utils";
 import { Box } from "@mui/material";
 import LoadingSpinner from "./LoadingSpinner";
 
-//set descending sort order
+
 const descendingComparator = (a, b, orderBy) => {
   if (b[orderBy] < a[orderBy]) {
     return -1;
@@ -24,7 +24,7 @@ const descendingComparator = (a, b, orderBy) => {
   return 0;
 };
 
-//set sort desc
+
 const getComparator = (order, orderBy) => {
   return order === "desc"
     ? (a, b) => descendingComparator(a, b, orderBy)
@@ -48,31 +48,31 @@ export default function CommonPaginationTable(props) {
     dataResult,
     page,
     setPage,
-    tableClass, //required css for tableContainer.i.e. height ,etc.
+    tableClass,
     rowsPerPage,
     count,
-    renderActions, //render Actions @1st column i.e.icons,checkboxes,etc.
-    removeHeaders, //send array of headers which need to remove.  NOTE:send at least one header i.e. id
-    handleSelectedRow, //get row onclick use this fn..
-    highlightRow, //default row highlighted,if not want to highlight set as false.
-    customRowBgColor, //usefull when required another bg color of selected row than default.
-    rowBackgroundColor, //use this to show conditional row bg color .
-    editableColumns, //array of headers to make column editable
-    renderInput, //actual content to render i.e. input,dropdown,checkbox,icon,etc
-    populateTable, //to get data.
+    renderActions,
+    removeHeaders,
+    handleSelectedRow,
+    highlightRow,
+    customRowBgColor,
+    rowBackgroundColor,
+    editableColumns,
+    renderInput,
+    populateTable,
     renderTableHeader,
   } = props;
 
-  //state varibale for the table
+
   const [order, setOrder] = React.useState("asc");
   const [orderBy, setOrderBy] = React.useState();
   const [rowIndex, setRowIndex] = React.useState(null);
-  //
+
   const [isLoading, setIsLoading] = React.useState(false);
   const [pagesPassed, setPagesPassed] = React.useState(0);
   const [newPageVal, setNewPageVal] = React.useState(null);
 
-  //by default asc order
+
   const handleSortRequest = (event, property) => {
     const isAsc = orderBy === property && order === "asc";
     setOrder(isAsc ? "desc" : "asc");
@@ -87,14 +87,14 @@ export default function CommonPaginationTable(props) {
     });
   };
 
-  //set rows object to table
+
   const allHeaders = Object.keys(dataResult[0]);
 
   const headers = removeHeaders
     ? removeHeader(allHeaders, removeHeaders && removeHeaders)
     : allHeaders;
 
-  ///////
+
   const handlePageChange = (event, newPage) => {
     setNewPageVal(newPage);
     if (newPage > page) {
@@ -126,7 +126,7 @@ export default function CommonPaginationTable(props) {
     <div className="w-auto grid">
       <Box sx={{ width: "100%", overflow: "hidden" }}>
         <Paper sx={{ width: "100%",  border: "1px solid lightgray" }}>
-          {/* pagination */}
+
           <div className="flex justify-between items-center">
             <div className="font-semibold text-sm pl-2">
               {props?.tableHeading} {renderTableHeader && renderTableHeader()}
@@ -198,7 +198,7 @@ export default function CommonPaginationTable(props) {
                     </TableCell>
                   )}
 
-                  {/* heading of table */}
+
                   {headers.map((header, index) => (
                     <TableCell
                       sortDirection={orderBy === header ? order : false}
@@ -206,7 +206,7 @@ export default function CommonPaginationTable(props) {
                       key={index}
                     >
                       <TableSortLabel
-                        active={false} //arrow for sorting
+                        active={false}
                         direction={orderBy === header ? order : "asc"}
                         onClick={createSortHandler(header)}
                       >

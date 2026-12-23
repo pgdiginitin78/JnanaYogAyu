@@ -11,6 +11,7 @@ const InputField = ({
   type,
   disabled,
   inputRef,
+  autoComplete = "new-password",
   name,
   label,
   error,
@@ -32,6 +33,11 @@ const InputField = ({
     <FormControl fullWidth size="small" sx={sx}>
       <Controller
         render={({ field }) => {
+          const handleChange = (event) => {
+            field.onChange(event);
+            onChange?.(event);
+          };
+
           return (
             <TextField
               className={
@@ -42,24 +48,31 @@ const InputField = ({
               id={id}
               inputRef={inputRef}
               ref={ref ? ref : null}
-              autoComplete="new-password"
+              autoComplete={autoComplete}
               onKeyDown={onKeyDown}
-              InputProps={{
-                disabled: disabled,
-              }}
-              onChange={onChange ? onChange : field.onChange}
               minRows={minRows}
               maxRows={maxRows}
               multiline={multiline}
-              accept={accept}
-              InputLabelProps={InputLabelProps}
-              inputProps={{
-                ...inputProps,
-                autoComplete: "new-password",
-                autoCapitalize: dontCapitalize ? "none" : "words",
-                style: {
-                  textTransform: dontCapitalize ? "none" : "capitalize",
-                  fontSize: tableInputField ? "12px" : "14px",
+              slotProps={{
+                input: { disabled },
+                htmlInput: {
+                  ...inputProps,
+                  accept,
+                  autoComplete,
+                  autoCapitalize: dontCapitalize ? "none" : "words",
+                  style: {
+                    textTransform: dontCapitalize ? "none" : "capitalize",
+                    fontSize: tableInputField ? "12px" : "14px",
+                  },
+                },
+                inputLabel: {
+                  ...InputLabelProps,
+                  ...(InputLabelProps?.shrink === undefined && shrink !== undefined
+                    ? { shrink }
+                    : {}),
+                },
+                formHelperText: {
+                  sx: { fontSize: "10px", mt: 0, ml: 0 },
                 },
               }}
               sx={{
@@ -107,11 +120,8 @@ const InputField = ({
               name={name}
               fullWidth
               {...field}
+              onChange={handleChange}
               size="small"
-              shrink={false}
-              FormHelperTextProps={{
-                sx: { fontSize: "10px", mt: 0, ml: 0 },
-              }}
             />
           );
         }}

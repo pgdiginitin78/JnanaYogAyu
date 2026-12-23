@@ -1,107 +1,98 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   BrowserRouter as Router,
-  Routes,
   Route,
+  Routes,
   useLocation,
 } from "react-router-dom";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
-import Navbar from "./components/layout/Navbar";
-import Footer from "./components/layout/Footer";
-import ScrollToTop from "./components/layout/ScrollToTop";
-import { LenisContext } from "./components/common/SmoothScroll";
-import HomePage from "./pages/HomePage";
-import MembershipPage from "./pages/MembershipPage";
-import ShatayushWorldPage from "./pages/ShatayushWorldPage";
-import V2App from "./v2/V2App";
-import V3App from "./v3/V3App";
-import V4App from "./v4/V4App";
+import { LenisContext } from "./context/LenisContext";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import Home from "./components/Home";
+import WellnessMovement from "./components/WellnessMovement";
+import Healers from "./components/Healers";
+import OfferingsAndSolutions, {
+  ConsultancySolutions,
+  DigitalSolutions,
+} from "./components/OfferingsAndSolutions";
+import JnanaGurukul from "./components/JnanaGurukul";
+import Activities from "./components/Activities";
+import EShop, {
+  CartPage,
+  ProductDetails,
+  WishlistPage,
+} from "./components/EShop";
+import { DashboardPage } from "./components/Dashboard";
+import About from "./components/About";
+import Membership from "./components/Membership";
 
-// Dummy pages to demonstrate routing
-const About = () => (
-  <div className="min-h-screen flex items-center justify-center font-serif text-4xl font-light text-gray-700">
-    About Page
-  </div>
-);
-const Community = () => (
-  <div className="min-h-screen flex items-center justify-center font-serif text-4xl font-light text-gray-700">
-    Community Page
-  </div>
-);
-const Services = () => (
-  <div className="min-h-screen flex items-center justify-center font-serif text-4xl font-light text-gray-700">
-    Services Page
-  </div>
-);
-const Knowledge = () => (
-  <div className="min-h-screen flex items-center justify-center font-serif text-4xl font-light text-gray-700">
-    Knowledge Page
-  </div>
-);
-const Contact = () => (
-  <div className="min-h-screen flex items-center justify-center font-serif text-4xl font-light text-gray-700">
-    Contact Page
-  </div>
-);
+function EmptyUtilityView({ label }) {
+  return (
+    <main
+      aria-label={label}
+      className="min-h-[calc(100vh-4.5rem)] bg-[#FDFBF7]"
+    />
+  );
+}
 
-function AppContent({ lenisRef }) {
-  const location = useLocation();
-  const normalizedPath = location.pathname.toLowerCase();
-  const isV2 = normalizedPath.startsWith("/v2");
-  const isV3 = normalizedPath.startsWith("/v3");
-  const isV4 = normalizedPath.startsWith("/v4");
-
-  if (isV4) {
-    return (
-      <Routes>
-        <Route path="/v4/*" element={<V4App />} />
-      </Routes>
-    );
-  }
-
-  if (isV3) {
-    return (
-      <Routes>
-        <Route path="/v3/*" element={<V3App />} />
-      </Routes>
-    );
-  }
-
-  if (isV2) {
-    return (
-      <Routes>
-        <Route path="/v2/*" element={<V2App />} />
-      </Routes>
-    );
-  }
+function AppRoutes() {
+  const { pathname } = useLocation();
+  const isDashboardRoute =
+    pathname.endsWith("/dashboard") || pathname.includes("/e-shop/dashboard");
 
   return (
-    <div className="min-h-screen bg-white relative overflow-x-hidden">
-      <ScrollToTop lenisRef={lenisRef} />
-
+    <div
+      className="min-h-screen bg-[#FDFBF7] relative overflow-x-clip flex flex-col"
+      data-lenis-prevent={pathname === "/activities" ? "true" : undefined}
+    >
       <Navbar />
-
-      <div className="relative z-10 pt-16">
+      <div className="relative z-10 pt-16 sm:pt-[72px] flex-1 min-w-0">
         <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/community" element={<Community />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/knowledge" element={<Knowledge />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/membership" element={<MembershipPage />} />
-          <Route path="/shatayushWorld" element={<ShatayushWorldPage />} />
+          <Route path="/" element={<Home />} />
+          <Route path="wellness-movement" element={<WellnessMovement />} />
+          <Route path="healers" element={<Healers />} />
+          <Route
+            path="offerings-and-solutions"
+            element={<OfferingsAndSolutions />}
+          />
+          <Route
+            path="offerings-and-solutions/digital-solutions"
+            element={<DigitalSolutions />}
+          />
+          <Route
+            path="offerings-and-solutions/consultancy-solutions"
+            element={<ConsultancySolutions />}
+          />
+          <Route path="jnana-gurukul" element={<JnanaGurukul />} />
+          <Route path="activities" element={<Activities />} />
+          <Route path="e-shop" element={<EShop />} />
+          <Route path="e-shop/dashboard" element={<DashboardPage />} />
+          <Route path="dashboard" element={<DashboardPage />} />
+          <Route path="e-shop/:productId" element={<ProductDetails />} />
+          <Route path="about" element={<About />} />
+          <Route path="membership" element={<Membership />} />
+          <Route path="wishlist" element={<WishlistPage />} />
+          <Route path="cart" element={<CartPage />} />
+          <Route path="login" element={<EmptyUtilityView label="Login" />} />
+          <Route
+            path="privacy-policy"
+            element={<EmptyUtilityView label="Privacy Policy" />}
+          />
+          <Route
+            path="contact-us"
+            element={<EmptyUtilityView label="Contact Us" />}
+          />
+          <Route path="*" element={<Home />} />
         </Routes>
       </div>
-
-      <Footer />
+      {!isDashboardRoute && <Footer />}
     </div>
   );
 }
 
 function App() {
-  const lenisRef = useRef(null);
   const [lenisInstance, setLenisInstance] = useState(null);
 
   useEffect(() => {
@@ -126,7 +117,6 @@ function App() {
     });
 
     let cancelled = false;
-    lenisRef.current = lenis;
     Promise.resolve().then(() => {
       if (!cancelled) setLenisInstance(lenis);
     });
@@ -138,7 +128,6 @@ function App() {
 
     return () => {
       cancelled = true;
-      lenisRef.current = null;
       setLenisInstance(null);
       lenis.destroy();
     };
@@ -147,7 +136,7 @@ function App() {
   return (
     <LenisContext.Provider value={lenisInstance}>
       <Router>
-        <AppContent lenisRef={lenisRef} />
+        <AppRoutes />
       </Router>
     </LenisContext.Provider>
   );
